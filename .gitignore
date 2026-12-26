@@ -1,0 +1,15 @@
+.env*
+*.key
+*.pem
+*.log
+*.db*
+*.sqlite*
+*.csv
+*.xlsx
+*.zip
+data/
+tmp/
+dist/
+node_modules/
+playwright-report/
+__pycache__/

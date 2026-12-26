@@ -10,6 +10,12 @@ export function example({modern=true,currency='SAR',reserve=false,shift=false}={
     ['','','','','Payout fee','','','','','','','','6','0.90','0.15','','-6.90',''],
     ['','','','','','','','1400','','38','16','2','56','8.40','','64.40','1328.70','']
   ];
+  if(currency==='AED'){
+    // A separate illustrative fee scenario. No tax or contract inference.
+    const values=[['1.80','0.05','37.80','962.20'],['1.25','0.05','26.25','573.75'],
+      ['-0.25','0.05','-5.25','-194.75'],['0.30','0.05','','-6.30'],['2.80','','58.80','1334.90']];
+    data.forEach((r,i)=>r.splice(13,4,...values[i]));
+  }
   if(modern){
     names[2]='Store';names.splice(1,0,'Payment ID');
     data.forEach(r=>r.splice(1,0,r[0]?'PAY-'+r[0]:''));
@@ -18,7 +24,7 @@ export function example({modern=true,currency='SAR',reserve=false,shift=false}={
     const col=names.indexOf('Transferred amount');
     names.splice(col,0,'Reserved amount');
     data.splice(3,1);
-    data[0][col]='908.60';data.at(-1)[col]='1285.60';
+    data[0][col]=currency==='AED'?'912.20':'908.60';data.at(-1)[col]=currency==='AED'?'1291.20':'1285.60';
     data.forEach((r,i)=>r.splice(col,0,i===0 || i===3?'50':'0'));
   }
   if(shift){names.unshift('Merchant ID');data.forEach(row=>row.unshift(''));}

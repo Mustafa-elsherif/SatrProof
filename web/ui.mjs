@@ -21,7 +21,7 @@ function download(filename,content){
 }
 function options(selected){
   const pick=$('version');pick.replaceChildren();
-  for(const k of ['modern','legacy','reserve'])pick.add(new Option(t(k),k));
+  for(const k of ['modern','legacy','reserve','emirates'])pick.add(new Option(t(k),k));
   pick.value=selected;pick.disabled=!!file;
 }
 function renderRows(){
@@ -73,7 +73,9 @@ function display(){
   $('align').hidden=!!file;
   $('try').hidden=!!file;
   $('download').disabled=dirty || busy;
+  if(dirty){$('bankDiff').textContent=t('stale');$('feedback').textContent=t('stale');}
   $('error').textContent=error;
+  if(dirty)$('feedback').textContent=t('stale');
   renderRows();
 }
 function translate(){
@@ -100,7 +102,9 @@ function reset(){
 }
 $('version').onchange=()=>{
   if(file)return;
-  const v=$('version').value;grid=example({modern:v!=='legacy',reserve:v==='reserve'});calculate();
+  const v=$('version').value, currency=v==='emirates'?'AED':'SAR';
+  if(result.currency!==currency)$('bank').value=currency==='AED'?'1314.90':'1308.70';
+  grid=example({modern:v!=='legacy',reserve:v==='reserve',currency});calculate();
 };
 $('language').onclick=()=>{
   const root=document.documentElement;
@@ -133,7 +137,10 @@ if(!demo){
       const r=reconcile(parsed);
       file=pending;grid=parsed;result=r;error='';dirty=false;entries=15;findings=12;
       $('bank').value='';$('limit').value='';$('entries').open=false;
-      options(parsed.some(row=>row.some(k=>String(k).trim().toLowerCase()==='reserved amount'))?'reserve':r.layout==='2027'?'modern':'legacy');
+      options(r.layout==='2027'?'modern':'legacy');
+      if(parsed.some(row=>row.some(k=>String(k).trim().toLowerCase()==='reserved amount'))){
+        $('version').selectedOptions[0].textContent+=' · '+t('reserve');
+      }
       $('review').scrollIntoView();
     }catch(e){
       if(seq!==loadSequence)return;

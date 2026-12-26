@@ -63,3 +63,9 @@ test('single currency per run with explicit confirmation of denomination',()=>{
   assert.equal(reconcile(g,{currency:'AED'}).currency,'AED');
   assert.throws(()=>reconcile(g,{currency:'SAR'}),/currency/);
 });
+
+test('AED fixture uses its own illustrative charges with and without reserves',()=>{
+  const r=reconcile(example({currency:'AED'}),{bank:'1334.90'});
+  assert.equal(r.vat,280);assert.equal(r.net,133490);assert.deepEqual(r.flags,[]);
+  assert.equal(reconcile(example({currency:'AED',reserve:true})).net,129120);
+});

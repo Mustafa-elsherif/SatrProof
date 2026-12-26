@@ -31,6 +31,8 @@ def inspect_demo(browser, url, live=False):
                 page.click("#language")
             assert page.evaluate("document.documentElement.lang") == lang
             assert page.evaluate("document.documentElement.scrollWidth") <= width
+            page.select_option("#version", "emirates")
+            assert page.inner_text("#net") == "1,334.90" and page.inner_text("#unit") == "AED"
             page.select_option("#version", "legacy")
             assert page.inner_text("#net") == "1,328.70"
             page.select_option("#version", "reserve")

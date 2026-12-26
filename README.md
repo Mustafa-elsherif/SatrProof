@@ -2,7 +2,7 @@
 
 **مراجعة كشوف تسويات تابي للمتاجر ومكاتب المحاسبة في السعودية والإمارات.** افحص مبالغ البيع والرد والرسوم والحجز، ثم قارن صافي الحركة بإيداع البنك. لا تربط حسابًا مصرفيًا ولا ترسل الملف إلى الفريق.
 
-[تجربة عامة بأرقام افتراضية](https://mustafa-elsherif.github.io/SatrProof-Demo/)　·　[دراسة الأسواق الخليجية الستة](docs/market-ar.md)　·　[التحقق والتجارب](docs/verification.md)　·　[التشغيل](docs/operations.md)　·　[الأمان](SECURITY.md)
+[تجربة عامة بأرقام افتراضية](https://mustafa-elsherif.github.io/SatrProof-Demo/)　·　[دراسة الأسواق الخليجية الستة](docs/market-ar.md)　·　[خطة تجربة العملاء](docs/pilot-ar.md)　·　[التحقق والتجارب](docs/verification.md)　·　[التشغيل](docs/operations.md)　·　[الأمان](SECURITY.md)
 
 ![مراجعة كشف تجريبي في سطر](docs/workspace.jpg)
 

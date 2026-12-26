@@ -1,0 +1,9 @@
+{
+  "node": "v24.24.0",
+  "rows": 10000,
+  "bytes": 1078126,
+  "warmups": 2,
+  "runs": 11,
+  "median_ms": 140.07,
+  "slowest_ms": 348.95
+}

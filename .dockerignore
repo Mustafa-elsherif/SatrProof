@@ -1,0 +1,9 @@
+**
+!package.json
+!server.mjs
+!lib/
+!lib/store.mjs
+!web/
+!web/**
+!tools/
+!tools/admin.mjs

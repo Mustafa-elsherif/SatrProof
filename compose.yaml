@@ -1,0 +1,20 @@
+services:
+  workspace:
+    build: .
+    restart: unless-stopped
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    mem_limit: 384m
+    pids_limit: 80
+    environment:
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?Set the exact HTTPS origin without a trailing slash}
+    ports: ["127.0.0.1:8787:8787"]
+    volumes: ["reviews:/srv/data"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "const host=new URL(process.env.PUBLIC_ORIGIN).host;require('node:http').get({host:'127.0.0.1',port:8787,path:'/health',headers:{host}},r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
+      interval: 1m
+      timeout: 5s
+      retries: 3
+volumes:
+  reviews: {}

@@ -1,0 +1,15 @@
+Riyadh North Skyline .jpg by B.alotaby
+https://commons.wikimedia.org/wiki/File:Riyadh_North_Skyline_.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+Downscaled JPEG, cropped in the page layout. The photo and its crops remain CC BY-SA 4.0.
+The photograph is illustrative. There is no endorsement or affiliation.
+
+IBM Plex Sans Arabic regular and bold, @fontsource/ibm-plex-sans-arabic 6.0.0
+SIL Open Font License 1.1, see assets/plex.txt
+Inter variable Latin, @fontsource-variable/inter 6.0.0
+SIL Open Font License 1.1, see assets/inter.txt
+
+Independent implementation based on public Tabby reporting documentation.
+https://docs.tabby.ai/merchant-dashboard/payouts-and-settlements/settlement-reports
+https://docs.tabby.ai/merchant-dashboard/payouts-and-settlements/settlement-report-changes
+All example amounts, order numbers and fee scenarios are invented for demonstration.

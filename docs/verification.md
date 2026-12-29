@@ -22,4 +22,4 @@ python tests/import_browser.py
 python tests/browser.py
 ```
 
-Use CHROME_BIN for an installed Chromium executable. The private workflow is manual on a trusted Linux runner with the listed test dependencies. It will not consume hosted private CI minutes. The public preview has its own automated GitHub Actions checks and deployment. Rebuild previews with `node tools/edition.mjs demo /new/path` or `node tools/edition.mjs solo /new/path` and serve the output via HTTP. The directory must not exist yet.
+Use CHROME_BIN for an installed Chromium executable. The browser checks run by hand; the Node tests run on every push. It will not consume hosted private CI minutes. The public preview has its own automated GitHub Actions checks and deployment. Rebuild previews with `node tools/edition.mjs demo /new/path` or `node tools/edition.mjs solo /new/path` and serve the output via HTTP. The directory must not exist yet.

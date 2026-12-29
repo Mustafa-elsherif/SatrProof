@@ -45,6 +45,6 @@ if(import.meta.main){
     valid(input.length<=65536);
     console.log(JSON.stringify(pilot(JSON.parse(input)),null,2));
   }catch{
-    console.error('Invalid input. See docs/pilot-ar.md.');process.exitCode=1;
+    console.error('Invalid input. Use anonymous paired timings, as in tests/pilot.test.mjs.');process.exitCode=1;
   }
 }

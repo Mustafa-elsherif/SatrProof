@@ -2,7 +2,7 @@
 
 **مراجعة كشوف تسويات تابي للمتاجر ومكاتب المحاسبة في السعودية والإمارات.** افحص مبالغ البيع والرد والرسوم والحجز، ثم قارن صافي الحركة بإيداع البنك. لا تربط حسابًا مصرفيًا ولا ترسل الملف إلى الفريق.
 
-[تجربة عامة بأرقام افتراضية](https://mustafa-elsherif.github.io/SatrProof-Demo/)　·　[دراسة الأسواق الخليجية الستة](docs/market-ar.md)　·　[خطة تجربة العملاء](docs/pilot-ar.md)　·　[التحقق والتجارب](docs/verification.md)　·　[التشغيل](docs/operations.md)　·　[الأمان](SECURITY.md)
+[**جرّبه الآن بأرقام افتراضية**](https://mustafa-elsherif.github.io/SatrProof/)　·　[دراسة الأسواق الخليجية الستة](docs/market-ar.md)　·　[التحقق والتجارب](docs/verification.md)　·　[التشغيل](docs/operations.md)　·　[الأمان](SECURITY.md)
 
 ![مراجعة كشف تجريبي في سطر](docs/workspace.jpg)
 
@@ -28,8 +28,24 @@ A matching deposit and a fee exception can coexist. The reviewer checks posted a
 
 The [six synthetic scenarios](tools/experiment.mjs) compare name-based parsing with a spreadsheet fixed to column R. The two approaches recover 6 and 1 of the 6 expected totals respectively. All six seeded one-cent errors are detected. [Inspect the methodology, limitations and stress test](docs/verification.md).
 
-## Deployment status
+## A two-minute try
 
-The [public preview](https://github.com/Mustafa-elsherif/SatrProof-Demo) has no file picker or API. The owner-only edition reads local files. This private repository contains the separate team server, manual seat provisioning and renewal, a single-host container recipe, tests and an operator guide. No payment collection or commercial service commitment. Verify deployment controls before taking customer data.
+1. Open the [demo](https://mustafa-elsherif.github.io/SatrProof/) and select **English**.
+2. The statement adds up to SAR 1,328.70 and the bank received SAR 1,308.70, so SAR 20 is missing.
+3. Choose **Set deposit to payout**. The deposit now balances, but a SAR 3 commission above the limit you set remains.
 
-Independent software by Mustafa ElSherif. [Reporting reference](https://docs.tabby.ai/merchant-dashboard/payouts-and-settlements/settlement-reports) · [Format change](https://docs.tabby.ai/merchant-dashboard/payouts-and-settlements/settlement-report-changes). Riyadh photo by [B.alotaby](https://commons.wikimedia.org/wiki/File:Riyadh_North_Skyline_.jpg), scaled and cropped under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Asset licenses](web/credits.txt).
+![The demo in English, with fictional amounts](docs/example-en.jpg)
+
+## Two editions, one source
+
+| | Demo | Full |
+|---|---|---|
+| Where | [GitHub Pages](https://mustafa-elsherif.github.io/SatrProof/) | Your own machine or server |
+| Statements | Four fixed fictional ones | Your XLSX or CSV, read in the browser |
+| Team review | No | Separate seats for owner, accountant and reviewer |
+
+`node tools/edition.mjs demo site` builds the demo from the same files, leaving out the file reader and the server calls. Every push runs the tests, checks that nothing in the built demo can upload or store data, and publishes it.
+
+There is no payment collection and no commercial service behind this project. Read [SECURITY.md](SECURITY.md) before using it with real statements.
+
+Independent software by Mustafa ElSherif. [Reporting reference](https://docs.tabby.ai/merchant-dashboard/payouts-and-settlements/settlement-reports) · [Format change](https://docs.tabby.ai/merchant-dashboard/payouts-and-settlements/settlement-report-changes). Riyadh photo by [B.alotaby](https://commons.wikimedia.org/wiki/File:Riyadh_North_Skyline_.jpg), scaled and cropped under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Asset licenses](web/credits.txt). Code: [MIT](LICENSE).
